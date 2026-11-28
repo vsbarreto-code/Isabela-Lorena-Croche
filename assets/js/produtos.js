@@ -66,6 +66,8 @@ const fiosDisponiveis = [
       },
       { id: "babaloo", nome: "Babaloo", corHex: "#F15288" },
       { id: "verde-musgo", nome: "Verde Musgo", corHex: "#43451E" },
+      { id: "tutti-frutti", nome: "Tutti-frutti", corHex: "#EE7A65" },
+      { id: "azul-candy", nome: "Azul Candy", corHex: "#87CDE5" },
     ],
   },
 ];
@@ -202,24 +204,13 @@ const produtos = [
     opcoesProducao: [
       {
         fioId: "fio-malha",
-        cores: [
-          { corId: "branco", disponivel: true },
-          { corId: "pink", disponivel: true },
-          { corId: "ferrugem", disponivel: true },
-          { corId: "preto", disponivel: true },
-          { corId: "lilas", disponivel: true },
-          { corId: "amarelo-bebe", disponivel: true },
-          { corId: "mango", disponivel: true },
-          { corId: "marrom", disponivel: true },
-          { corId: "esmeralda", disponivel: true },
-          { corId: "marsala", disponivel: true },
-          { corId: "verde-hortela", disponivel: true },
-          { corId: "babaloo", disponivel: true },
-          {
-            corId: "verde-musgo",
-            disponivel: true,
-          },
-        ],
+        cores: coresFioMalha.map((cor) => ({
+          corId: cor.id,
+          disponivel: true,
+          imagem: cor.id === "branco"
+            ? "./assets/img/bolsaRyzia/bolsa-ryzia-4.png"
+            : "",
+        })),
       },
     ],
   },
@@ -385,25 +376,15 @@ const produtos = [
     opcoesProducao: [
       {
         fioId: "fio-malha",
-        cores: [
-          { corId: "branco", disponivel: true },
-          { corId: "pink", disponivel: true },
-          { corId: "ferrugem", disponivel: true },
-          { corId: "preto", disponivel: true },
-          { corId: "lilas", disponivel: true },
-          { corId: "amarelo-bebe", disponivel: true },
-          { corId: "mango", disponivel: true },
-          { corId: "marrom", disponivel: true },
-          { corId: "chocolate", disponivel: true, imagem: "./assets/img/bolsaInes/bolsa-ines-3.jpeg" },
-          { corId: "esmeralda", disponivel: true },
-          { corId: "marsala", disponivel: true },
-          { corId: "verde-hortela", disponivel: true },
-          { corId: "babaloo", disponivel: true },
-          {
-            corId: "verde-musgo",
-            disponivel: true,
-          },
-        ],
+        cores: coresFioMalha.map((cor) => ({
+          corId: cor.id,
+          disponivel: true,
+          imagem: cor.id === "preto"
+            ? "./assets/img/bolsaInes/bolsa-ines-1.jpeg"
+            : cor.id === "chocolate"
+              ? "./assets/img/bolsaInes/bolsa-ines-3.jpeg"
+              : "",
+        })),
       },
     ],
   },
@@ -471,24 +452,15 @@ const produtos = [
     opcoesProducao: [
       {
         fioId: "fio-malha",
-        cores: [
-          { corId: "branco", disponivel: true },
-          { corId: "pink", disponivel: true },
-          { corId: "ferrugem", disponivel: true },
-          { corId: "preto", disponivel: true },
-          { corId: "lilas", disponivel: true },
-          { corId: "amarelo-bebe", disponivel: true },
-          { corId: "mango", disponivel: true },
-          { corId: "marrom", disponivel: true },
-          { corId: "esmeralda", disponivel: true },
-          { corId: "marsala", disponivel: true },
-          { corId: "verde-hortela", disponivel: true },
-          { corId: "babaloo", disponivel: true },
-          {
-            corId: "verde-musgo",
-            disponivel: true,
-          },
-        ],
+        cores: coresFioMalha.map((cor) => ({
+          corId: cor.id,
+          disponivel: true,
+          imagem: cor.id === "ferrugem"
+            ? "./assets/img/bolsaEliza/bolsa-eliza-3.jpeg"
+            : cor.id === "marsala"
+              ? "./assets/img/bolsaEliza/bolsa-eliza-4.jpeg"
+              : "",
+        })),
       },
     ],
   },
@@ -613,24 +585,13 @@ const produtos = [
     opcoesProducao: [
       {
         fioId: "fio-malha",
-        cores: [
-          { corId: "branco", disponivel: true },
-          { corId: "pink", disponivel: true },
-          { corId: "ferrugem", disponivel: true },
-          { corId: "preto", disponivel: true },
-          { corId: "lilas", disponivel: true },
-          { corId: "amarelo-bebe", disponivel: true },
-          { corId: "mango", disponivel: true },
-          { corId: "marrom", disponivel: true },
-          { corId: "esmeralda", disponivel: true },
-          { corId: "marsala", disponivel: true },
-          { corId: "verde-hortela", disponivel: true },
-          { corId: "babaloo", disponivel: true },
-          {
-            corId: "verde-musgo",
-            disponivel: true,
-          },
-        ],
+        cores: coresFioMalha.map((cor) => ({
+          corId: cor.id,
+          disponivel: true,
+          imagem: cor.id === "preto"
+            ? "./assets/img/bolsaLeticia/bolsa-leticia-1.jpeg"
+            : "",
+        })),
       },
     ],
   },
@@ -701,27 +662,16 @@ const produtos = [
     opcoesProducao: [
       {
         fioId: "fio-malha",
-        // A Rita usa o Fio de Malha e a cor escolhida altera somente a parte
-        // superior da bolsa. Por isso, todas as cores cadastradas para o
-        // Fio de Malha ficam disponíveis aqui. As imagens podem ser
-        // adicionadas individualmente depois.
-        cores: [
-          { corId: "branco", disponivel: true, imagem: "" },
-          { corId: "pink", disponivel: true, imagem: "" },
-          { corId: "rosa-algodao", disponivel: true, imagem: "./assets/img/bolsaRita/bolsa-rita-1.jpeg" },
-          { corId: "ferrugem", disponivel: true, imagem: "" },
-          { corId: "preto", disponivel: true, imagem: "" },
-          { corId: "lilas", disponivel: true, imagem: "" },
-          { corId: "amarelo-bebe", disponivel: true, imagem: "" },
-          { corId: "amarelo-canario", disponivel: true, imagem: "./assets/img/bolsaRita/bolsa-rita-amarelo-canario.png" },
-          { corId: "mango", disponivel: true, imagem: "" },
-          { corId: "marrom", disponivel: true, imagem: "" },
-          { corId: "esmeralda", disponivel: true, imagem: "" },
-          { corId: "marsala", disponivel: true, imagem: "" },
-          { corId: "verde-hortela", disponivel: true, imagem: "" },
-          { corId: "babaloo", disponivel: true, imagem: "" },
-          { corId: "verde-musgo", disponivel: true, imagem: "" },
-        ],
+        // A cor escolhida altera somente a parte superior da Bolsa Rita.
+        cores: coresFioMalha.map((cor) => ({
+          corId: cor.id,
+          disponivel: true,
+          imagem: cor.id === "rosa-algodao"
+            ? "./assets/img/bolsaRita/bolsa-rita-1.jpeg"
+            : cor.id === "amarelo-canario"
+              ? "./assets/img/bolsaRita/bolsa-rita-amarelo-canario.png"
+              : "",
+        })),
       },
     ],
   },
@@ -916,33 +866,15 @@ const produtos = [
     opcoesProducao: [
        {
         fioId: "fio-malha",
-        cores: [
-          {
-            corId: "porcelana",
-            disponivel: true,
-            imagem: "./assets/img/bolsaAurora/bolsa-aurora-p-porcelana.png",
-          },
-          { corId: "pink", disponivel: true },
-          { corId: "rosa-algodao", disponivel: true },
-          { corId: "ferrugem", disponivel: true },
-          { corId: "preto", disponivel: true },
-          {
-            corId: "lilas",
-            disponivel: true,
-            imagem: "./assets/img/bolsaAurora/bolsa-aurora-m-lilas.png",
-          },
-          { corId: "amarelo-bebe", disponivel: true },
-          { corId: "mango", disponivel: true },
-          { corId: "marrom", disponivel: true },
-          { corId: "esmeralda", disponivel: true },
-          { corId: "marsala", disponivel: true },
-          { corId: "verde-hortela", disponivel: true },
-          { corId: "babaloo", disponivel: true },
-          {
-            corId: "verde-musgo",
-            disponivel: true,
-          },
-        ],
+        cores: coresFioMalha.map((cor) => ({
+          corId: cor.id,
+          disponivel: true,
+          imagem: cor.id === "porcelana"
+            ? "./assets/img/bolsaAurora/bolsa-aurora-p-porcelana.png"
+            : cor.id === "lilas"
+              ? "./assets/img/bolsaAurora/bolsa-aurora-m-lilas.png"
+              : "",
+        })),
       },
     ],
   },
@@ -994,28 +926,13 @@ const produtos = [
     opcoesProducao: [
       {
         fioId: "fio-malha",
-        cores: [
-          {
-            corId: "marsala",
-            disponivel: true,
-            imagem: "./assets/img/bolsaCherry/bolsa-cherry-marsala.png",
-          },
-          { corId: "branco", disponivel: true, imagem: "" },
-          { corId: "pink", disponivel: true, imagem: "" },
-          { corId: "rosa-algodao", disponivel: true, imagem: "" },
-          { corId: "ferrugem", disponivel: true, imagem: "" },
-          { corId: "preto", disponivel: true, imagem: "" },
-          { corId: "lilas", disponivel: true, imagem: "" },
-          { corId: "amarelo-bebe", disponivel: true, imagem: "" },
-          { corId: "amarelo-canario", disponivel: true, imagem: "" },
-          { corId: "porcelana", disponivel: true, imagem: "" },
-          { corId: "mango", disponivel: true, imagem: "" },
-          { corId: "marrom", disponivel: true, imagem: "" },
-          { corId: "esmeralda", disponivel: true, imagem: "" },
-          { corId: "verde-hortela", disponivel: true, imagem: "" },
-          { corId: "babaloo", disponivel: true, imagem: "" },
-          { corId: "verde-musgo", disponivel: true, imagem: "" },
-        ],
+        cores: coresFioMalha.map((cor) => ({
+          corId: cor.id,
+          disponivel: true,
+          imagem: cor.id === "marsala"
+            ? "./assets/img/bolsaCherry/bolsa-cherry-marsala.png"
+            : "",
+        })),
       },
     ],
   },
@@ -1425,7 +1342,13 @@ const produtos = [
     opcoesProducao: [
       {
         fioId: "fio-malha",
-        cores: [{ corId: "marsala", disponivel: true }],
+        cores: coresFioMalha.map((cor) => ({
+          corId: cor.id,
+          disponivel: true,
+          imagem: cor.id === "marsala"
+            ? "./assets/img/bolsaLucia/bolsa-lucia.jpeg"
+            : "",
+        })),
       },
     ],
   },
@@ -1477,7 +1400,13 @@ const produtos = [
     opcoesProducao: [
       {
         fioId: "fio-malha",
-        cores: [{ corId: "brotinho", disponivel: true }],
+        cores: coresFioMalha.map((cor) => ({
+          corId: cor.id,
+          disponivel: true,
+          imagem: cor.id === "brotinho"
+            ? "./assets/img/bolsaMerliah/bolsa-merliah.jpeg"
+            : "",
+        })),
       },
     ],
   },
@@ -1525,6 +1454,147 @@ const produtos = [
       minimo: 1,
       maximo: 3,
     },
+  },
+  {
+    id: 19,
+    nome: "Bolsa Lorena",
+    imagemCapa: "./assets/img/bolsaLorena/bolsa-lorena-01.jpeg",
+    descricao:
+      "Bolsa artesanal em fio de malha, disponível em Tutti-frutti, Preto e Pink.",
+    descricaoDetalhada:
+      "A Bolsa Lorena combina formato compacto, alças altas e um acabamento artesanal marcante em fio de malha.",
+    destaque: false,
+    categoria: "Bolsas",
+    badge: "Novo",
+    preco: {
+      promocaoAtiva: false,
+      precoOriginal: "R$ 80,00",
+      pix: "R$ 80,00",
+      parcelado: "R$ 80,00",
+      parcelas: 2,
+      valorParcela: "R$ 40,00",
+    },
+    detalhes: {
+      subtitulo: "Compacta, artesanal e fácil de combinar.",
+      medidas: "Medidas aproximadas sob consulta no WhatsApp",
+      material: "Fio de malha",
+      prazo: "Produção sob encomenda, conforme disponibilidade",
+      diferenciais: [
+        "Produzida artesanalmente em fio de malha",
+        "Alças altas para uso prático",
+        "Disponível em Tutti-frutti, Preto e Pink",
+      ],
+    },
+    galeria: [
+      {
+        imagem: "./assets/img/bolsaLorena/bolsa-lorena-01.jpeg",
+        legenda: "Bolsa Lorena em Tutti-frutti",
+      },
+      {
+        imagem: "./assets/img/bolsaLorena/bolsa-lorena-02.jpeg",
+        legenda: "Bolsa Lorena em Preto",
+      },
+      {
+        imagem: "./assets/img/bolsaLorena/bolsa-lorena-03.jpeg",
+        legenda: "Bolsa Lorena em Pink",
+      },
+    ],
+    variantes: [
+      {
+        fioId: "fio-malha",
+        corId: "tutti-frutti",
+        corHex: "#EE7A65",
+        corNome: "Tutti-frutti",
+        imagem: "./assets/img/bolsaLorena/bolsa-lorena-01.jpeg",
+      },
+      {
+        fioId: "fio-malha",
+        corId: "preto",
+        corHex: "#1D1C21",
+        corNome: "Preto",
+        imagem: "./assets/img/bolsaLorena/bolsa-lorena-02.jpeg",
+      },
+      {
+        fioId: "fio-malha",
+        corId: "pink",
+        corHex: "#EF2F5A",
+        corNome: "Pink",
+        imagem: "./assets/img/bolsaLorena/bolsa-lorena-03.jpeg",
+      },
+    ],
+    opcoesProducao: [
+      {
+        fioId: "fio-malha",
+        cores: coresFioMalha.map((cor) => ({
+          corId: cor.id,
+          disponivel: true,
+          imagem: cor.id === "tutti-frutti"
+            ? "./assets/img/bolsaLorena/bolsa-lorena-01.jpeg"
+            : cor.id === "preto"
+              ? "./assets/img/bolsaLorena/bolsa-lorena-02.jpeg"
+              : cor.id === "pink"
+                ? "./assets/img/bolsaLorena/bolsa-lorena-03.jpeg"
+                : "",
+        })),
+      },
+    ],
+  },
+  {
+    id: 20,
+    nome: "Bolsa Anne",
+    imagemCapa: "./assets/img/bolsaAnne/bolsa-anne.jpeg",
+    descricao:
+      "Bolsa artesanal em fio de malha na cor Azul Candy.",
+    descricaoDetalhada:
+      "A Bolsa Anne é uma peça artesanal em fio de malha com alça de mão e acabamento delicado na cor Azul Candy.",
+    destaque: false,
+    categoria: "Bolsas",
+    badge: "Novo",
+    preco: {
+      promocaoAtiva: false,
+      precoOriginal: "R$ 90,00",
+      pix: "R$ 90,00",
+      parcelado: "R$ 90,00",
+      parcelas: 2,
+      valorParcela: "R$ 45,00",
+    },
+    detalhes: {
+      subtitulo: "Leve, delicada e feita à mão.",
+      medidas: "Medidas aproximadas sob consulta no WhatsApp",
+      material: "Fio de malha",
+      prazo: "Produção sob encomenda, conforme disponibilidade",
+      diferenciais: [
+        "Produzida artesanalmente em fio de malha",
+        "Cor da foto: Azul Candy",
+      ],
+    },
+    galeria: [
+      {
+        imagem: "./assets/img/bolsaAnne/bolsa-anne.jpeg",
+        legenda: "Bolsa Anne na cor Azul Candy",
+      },
+    ],
+    variantes: [
+      {
+        fioId: "fio-malha",
+        corId: "azul-candy",
+        corHex: "#87CDE5",
+        corNome: "Azul Candy",
+        imagem: "./assets/img/bolsaAnne/bolsa-anne.jpeg",
+      },
+    ],
+    opcoesProducao: [
+      {
+        fioId: "fio-malha",
+        cores: coresFioMalha.map((cor) => ({
+          corId: cor.id,
+          disponivel: true,
+          imagem: cor.id === "azul-candy"
+            ? "./assets/img/bolsaAnne/bolsa-anne.jpeg"
+            : "",
+        })),
+      },
+    ],
   },
 ];
 
